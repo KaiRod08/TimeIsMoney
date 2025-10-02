@@ -5,6 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Time Is Money</title>
     <link rel="manifest" href="manifest.json">
+    <script>
+    let deferredPrompt;
+    
+    window.addEventListener('beforeinstallprompt', (e) => {
+      // Prevent Chrome from showing its default prompt
+      e.preventDefault();
+      // Save the event for later
+      deferredPrompt = e;
+    
+      // Optionally, show your own "Install App" button
+      const installBtn = document.createElement('button');
+      installBtn.innerText = "Install App";
+      installBtn.style.padding = "1em";
+      installBtn.style.marginTop = "1em";
+      document.body.appendChild(installBtn);
+    
+      installBtn.addEventListener('click', () => {
+        // Show the prompt
+        deferredPrompt.prompt();
+        // Wait for the user to respond
+        deferredPrompt.userChoice.then((choiceResult) => {
+          if (choiceResult.outcome === 'accepted') {
+            console.log('User accepted the install prompt');
+          } else {
+            console.log('User dismissed the install prompt');
+          }
+          deferredPrompt = null;
+        });
+      });
+    });
+    </script>
+
     <style>
         body {
             font-family: sans-serif;
@@ -62,3 +94,4 @@
     </script>
 </body>
 </html>
+
