@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Is Money</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            margin: 2em;
+        }
+
+        input {
+            margin: 0.5em;
+            padding: 0.5em;
+        }
+
+        button {
+            padding: 0.7em 1.5em;
+            margin-top: 1em;
+        }
+
+        .result {
+            margin-top: 1.5em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Time Is Money</h1>
+
+    <input id="wage" type="number" placeholder="Wage per hour" step="0.01">
+    <br>
+    <input id="price" type="number" placeholder="Item price" step="0.01">
+    <br>
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result" id="result"></div>
+
+    <script>
+    function calculate() {
+      const wage = parseFloat(document.getElementById("wage").value);
+      const price = parseFloat(document.getElementById("price").value);
+      if (wage > 0 && price > 0) {
+        const hours = price / wage;
+        const hrs = Math.floor(hours);
+        const mins = Math.round((hours - hrs) * 60);
+        document.getElementById("result").innerText =
+          `This will cost you ${hrs} hours and ${mins} minutes of work.`;
+      } else {
+        document.getElementById("result").innerText = "Please enter valid numbers.";
+      }
+    }
+    </script>
+
+    <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js");
+    }
+    </script>
+</body>
+</html>
